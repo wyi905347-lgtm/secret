@@ -1,0 +1,473 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+a {
+    text-decoration: none;
+    text-align: center;
+}
+
+
+
+.header .logo svg {
+    background-color: #fff;
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    right: 0;
+    background-color: #0d1117;
+    width: 100%;
+    height: 5rem;
+    padding: .2667rem .5333rem;
+    display: flex;
+    align-items: center;
+    gap: 1.0667rem;
+    /* 确保导航栏在最上层 */
+    z-index: 100;
+}
+
+.header .box {
+    /* background-color: rgb(151, 206, 255); */
+    height: 3.2rem;
+}
+
+.header .logo {
+    width: 3.4933rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header .select {
+    width: 42.6667rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5333rem
+}
+
+.header .box a {
+    display: block;
+    color: #fff;
+}
+
+.header .select a {
+    flex: 1;
+}
+
+.header .search {
+    width: 20.6667rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 50px;
+}
+
+.header .search input {
+    width: 100%;
+    height: 2.4rem;
+    background-color: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    padding-left: .5333rem;
+    border-radius: .1867rem;
+
+}
+
+.header .search input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.header .sign {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 200px;
+    gap: 1.0667rem;
+}
+
+.header .sign a {
+    flex: 1;
+}
+
+.header .sign .up {
+    height: 2.3rem;
+    line-height: 2.3rem;
+    border-radius: .1867rem;
+    border: 1px solid rgba(255, 255, 255, 1);
+}
+
+/* 隐藏 */
+.hidden {
+    /* 关键：使用 sticky 定位实现滚动时固定 */
+    position: sticky;
+    top: 0;
+    /* 放在下层，等待被覆盖 */
+    z-index: 1;
+
+    display: flex;
+    /* 修正属性名：direction -> flex-direction */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100vh;
+    background:
+        radial-gradient(1200px 600px at 50% 80%,
+            rgba(123, 97, 255, 0.35),
+            transparent 70%),
+        linear-gradient(180deg,
+            #020024 0%,
+            #040b3d 35%,
+            #0a1768 65%,
+            #1e136b 100%);
+
+}
+
+.hidden .duck {
+    width: 500px;
+    height: 80px;
+    background: linear-gradient(90deg,
+            #0b0f6a 0%,
+            #2c2f8f 45%,
+            #4b4fae 100%);
+    border: 0.5px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50px;
+    margin-top: 140px;
+    display: flex;
+    align-items: center;
+    /* justify-content: center; */
+}
+
+.hidden .duck img {
+    width: 50px;
+    height: 50px;
+    margin-left: 30px;
+}
+
+.hidden .duck p {
+    font-size: 16px;
+    color: #fff;
+    font-weight: 700;
+    margin-left: 20px;
+}
+
+.hidden .bg {
+    width: 100%;
+    height: 500px;
+    margin-top: auto;
+    /* background-color: antiquewhite; */
+    margin-bottom: 0;
+    display: flex;
+    /* flex-direction: column; */
+    justify-content: center;
+    align-items: center;
+}
+
+.hidden .bg .w {
+    border: 1px solid rgba(red, green, blue, 0);
+    width: 1100px;
+    /* background-color: #4b4fae; */
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    /* justify-content: center; */
+    align-items: center;
+}
+
+.hidden .bg h1 {
+    /* 不能这么写，有塌陷，要给父亲加透明border*/
+    margin: -36px 70px 0;
+    text-align: center;
+    font-size: 60px;
+    color: #fff;
+    font-weight: 800;
+}
+
+.hidden .bg h5 {
+    margin: 28px 300px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 400;
+    color: #fff;
+}
+
+.hidden .bg .w .mona {
+    position: relative;
+    overflow: hidden;
+    /* 关键：给 mona 一个确定的宽度，这样在 flex: column; align-items: center; 中才能正确居中 */
+    /* 否则因为子元素 absolute 脱标，mona 宽度为 0，导致图片从中心点向右偏移 */
+    width: 600px;
+    height: 600px;
+
+    /* 动效：向下沉并透明 */
+    animation: parallax-mona linear;
+    animation-timeline: scroll();
+    animation-range: 0 80vh;
+}
+
+.hidden .bg .w .mona img {
+    position: absolute;
+    /* content: ''; */
+    top: -78px;
+    left: 0;
+    width: 600px;
+    height: 600px;
+}
+
+/* --- 滚动驱动动画 Keyframes --- */
+
+@keyframes parallax-duck {
+    50% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+}
+
+/* 标题：向右上飞走 */
+@keyframes parallax-h1 {
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+}
+
+/* 副标题：向左上飞走 */
+@keyframes parallax-h5 {
+    20% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+}
+
+/* 按钮：向上飞走 */
+@keyframes parallax-button {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+}
+
+/* Mona：向下沉 */
+@keyframes parallax-mona {
+    to {
+        opacity: 0;
+        transform: translate(0, 15px);
+    }
+}
+
+
+.hidden .duck {
+    animation: parallax-duck linear;
+    animation-timeline: scroll();
+    animation-range: 0 80vh;
+    /* 滚动 0 到 80vh 的距离内完成动画 */
+}
+
+.hidden .bg h1 {
+    animation: parallax-h1 linear;
+    animation-timeline: scroll();
+    animation-range: 0 80vh;
+}
+
+.hidden .bg h5 {
+    animation: parallax-h5 linear;
+    animation-timeline: scroll();
+    animation-range: 0 80vh;
+}
+
+.hidden .button {
+    animation: parallax-button linear;
+    animation-timeline: scroll();
+    animation-range: 0 80vh;
+}
+
+/* 第二屏样式 */
+.main-content {
+    position: relative;
+    z-index: 2;
+    /* 确保盖在 hidden 上面 */
+    /* background-color: rgba(79, 57, 57, 0.5); */
+    background-color: transparent;
+    /* min-height: 100vh; */
+    color: #fff;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.main-content .container {
+    width: 1250px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    /* padding: 20px; */
+}
+
+
+.hidden .button {
+    width: 680px;
+    height: 50px;
+    /* background-color: #a9a9a9; */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hidden .button .left,
+.right {
+    height: 100%;
+    background-color: #343787;
+}
+
+.hidden .button .left {
+    width: 420px;
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hidden .button .left .green {
+    width: 160px;
+    height: 40px;
+    background-color: rgb(8, 150, 8);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px;
+    text-align: center;
+    line-height: 40px;
+}
+
+.hidden .button .left .green:hover {
+    background-color: rgb(6, 110, 6);
+}
+
+.hidden .button .right {
+    width: 240px;
+    border: 2px solid #fff;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 8px;
+    text-align: center;
+    line-height: 40px;
+}
+
+.hidden .button .right:hover {
+    border: 2px solid rgba(255, 255, 255, 0.4);
+}
+
+.second {
+    transform: translateY(60px);
+    opacity: 0;
+}
+
+.main-content .container .video {
+    width: 100%;
+    /* height: 700px; */
+    border-radius: 20px 20px 0 0;
+    border: 2px solid #8c93fb;
+    border-bottom: none;
+    background-color: transparent;
+    padding: 13px 20px 0;
+
+}
+
+.main-content .container .video video {
+    width: 100%;
+    /* height: 100%; */
+    border-radius: 20px 20px 0 0;
+    display: block;
+}
+
+.three {
+    width: 100%;
+    height: 100vh;
+    background-color: #8c93fb;
+}
+
+/* 第三屏 */
+.main-content-black {
+    margin-top: -1px;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100vh;
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    /* border-tssop: 0.5px solid #8c93fb; */
+    /* box-shadow: inset 0 10px 88px 13px #8c93fb; */
+    box-shadow: inset 0 30px 50px -20px #8c93fb52;
+
+}
+
+.main-content-black .container {
+    width: 1250px;
+    /* padding: 20px; */
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
+}
+
+.main-content-black .container .nav {
+    width: 700px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 30px;
+    border: 0.5px solid #ffffff80;
+    padding: 10px 10px;
+    gap: 5px;
+}
+
+.main-content-black .container .nav a {
+    display: block;
+    height: 40px;
+    flex: auto;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 40px;
+}
+
+.main-content-black .container .nav a:nth-child(1) {
+    color: #fff;
+    border: 1px solid #ffffffa3;
+    border-radius: 30px;
+    background-color: #ffffff24;
+}
+
+.main-content-black .container .nav a:hover {
+    color: #fff;
+    /* border: 1px solid #ffffffa3; */
+    border-radius: 30px;
+    background-color: #ffffff24;
+}
